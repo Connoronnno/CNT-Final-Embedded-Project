@@ -12,3 +12,5 @@ I intend to use the STM32G031 used on the Nucleo devboard for easier tranfer fro
 The color sensor I will most likely use is the TCS34303 ambient light and xyz color sensor. It uses I2C as an interface which I am familiar with and the datasheet is detailed and clear. As an added bonus, the sensor can also read wavelengths in the IR range, which I could use to measure other invisible light without expanding the circuit. I will most likely not be using that feature, however.
 
 It would be helpful to have an RGB LED to debug what colors the device thinks it is reading. The ASMB-MTB1-0B3A2 LED is a PWM controlled LED not unlike the one used on our 1250/2250 microcontroller board.
+
+For the buzzer I'll use a PS12 series externally driven piezoelectric buzzer from TDK. Looking at piezo music references online I'll have to test the range of frequencies for the buzzer when I get it.
