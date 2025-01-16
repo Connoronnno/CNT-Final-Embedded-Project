@@ -7,3 +7,8 @@ The final product should be a device allows the user to sense the closest match 
 
 *Hardware* 
 ---
+I intend to use the STM32G031 used on the Nucleo devboard for easier tranfer from prototype to pcb. I don't require much in the way of IO and features, at least one PWM channel to control the buzzer, maybe another 3 to control an RGB LED, and one I2C channel to read from the sensor.
+
+The color sensor I will most likely use is the TCS34303 ambient light and tristimulus sensor. It uses I2C as an interface which I am familiar with and the datasheet is detailed and clear. As an added bonus, the sensor can also read wavelengths in the IR range, which I could use to measure other invisible light without expanding the circuit. I will most likely not be using that feature, however.
+
+It would be helpful to have an RGB LED to debug what colors the device thinks it is reading. The ASMB-MTB1-0B3A2 LED is a PWM controlled LED not unlike the one used on our 1250/2250 microcontroller board.
