@@ -2675,8 +2675,8 @@
 		(uuid "fa2b8634-0eb9-4d9f-9182-42251a4d7c5c")
 	)
 	(rectangle
-		(start 53.34 46.99)
-		(end 60.96 63.5)
+		(start 30.48 50.8)
+		(end 38.1 67.31)
 		(stroke
 			(width 0)
 			(type default)
