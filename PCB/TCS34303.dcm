@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP TCS34303
+D Color and ALS Sensor Digital Output 1.8V 8-Pin T/R
+K
+F https://ams.com/documents/20143/36005/TCS3430_DS000464_6-00.pdf
+$ENDCMP
+#
+#End Doc Library
