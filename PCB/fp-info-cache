@@ -1,4 +1,4 @@
-24761725017319870
+24768714339926755
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -99582,12 +99582,40 @@ STPS1L30A
 2
 2
 llt
+SOT-89_3MC_MCH
+
+MCP1700T-1802E/MB 
+0
+3
+3
+llt
+SOT-89_3MC_MCH-L
+
+MCP1700T-1802E/MB 
+0
+3
+3
+llt
+SOT-89_3MC_MCH-M
+
+MCP1700T-1802E/MB 
+0
+3
+3
+llt
 TCS34303
 TCS34303-1
 Undefined or Miscellaneous
 0
 8
 8
+llt
+XTAL_ECS-.327-12.5-34B-TR
+
+
+0
+2
+2
 llt
 XTAL_NX3215SA-32.768K-EXS00A-MU00003_NDK
 

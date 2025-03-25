@@ -3301,7 +3301,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:AP2204R-1.8"
+		(symbol "Regulator_Linear:MCP1700x-180xxTT"
 			(pin_names
 				(offset 0.254)
 			)
@@ -3309,15 +3309,14 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "U"
-				(at -5.08 3.175 0)
+				(at -3.81 3.175 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
-			(property "Value" "AP2204R-1.8"
+			(property "Value" "MCP1700x-180xxTT"
 				(at 0 3.175 0)
 				(effects
 					(font
@@ -3326,7 +3325,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 				(at 0 5.715 0)
 				(effects
 					(font
@@ -3335,7 +3334,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/products_inactive_data/AP2204.pdf"
+			(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3344,7 +3343,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "150mA low dropout linear regulator, wide input voltage range, 1.8V fixed positive output, SOT-89-3 package"
+			(property "Description" "250mA Low Quiscent Current LDO, 1.8V output, SOT-23"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3353,7 +3352,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "linear regulator ldo fixed positive"
+			(property "ki_keywords" "regulator linear ldo"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3362,7 +3361,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?89*"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3371,7 +3370,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "AP2204R-1.8_0_1"
+			(symbol "MCP1700x-180xxTT_0_1"
 				(rectangle
 					(start -5.08 1.905)
 					(end 5.08 -5.08)
@@ -3384,18 +3383,18 @@
 					)
 				)
 			)
-			(symbol "AP2204R-1.8_1_1"
+			(symbol "MCP1700x-180xxTT_1_1"
 				(pin power_in line
 					(at -7.62 0 0)
 					(length 2.54)
-					(name "VIN"
+					(name "VI"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3413,7 +3412,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3424,14 +3423,14 @@
 				(pin power_out line
 					(at 7.62 0 180)
 					(length 2.54)
-					(name "VOUT"
+					(name "VO"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "3"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4704,6 +4703,18 @@
 		(uuid "13b0c7ec-eec3-434e-ac3e-eeeea9edb73a")
 	)
 	(junction
+		(at 198.12 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "246446c4-053f-491d-9768-d85ef0595d2d")
+	)
+	(junction
+		(at 207.01 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "285e2cb6-c0c4-4202-8114-60d671041e92")
+	)
+	(junction
 		(at 82.55 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4906,6 +4917,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f525cf72-531b-4821-81ec-9d0d7eac7007")
+	)
+	(junction
+		(at 189.23 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f526285a-45e5-4d69-a269-bfbbb8f48cb1")
 	)
 	(junction
 		(at 82.55 125.73)
@@ -5223,6 +5240,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 115.57) (xy 198.12 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "283ea8cf-2f90-41e2-9a48-2f7d03414dd7")
+	)
+	(wire
+		(pts
 			(xy 88.9 115.57) (xy 93.98 115.57)
 		)
 		(stroke
@@ -5240,6 +5267,16 @@
 			(type default)
 		)
 		(uuid "2fa39cde-4d7c-4752-b19a-e648571953bb")
+	)
+	(wire
+		(pts
+			(xy 189.23 114.3) (xy 189.23 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "311faa4a-fd6a-45f0-b345-f97e9e05c0d2")
 	)
 	(wire
 		(pts
@@ -5363,6 +5400,16 @@
 	)
 	(wire
 		(pts
+			(xy 207.01 114.3) (xy 207.01 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "475d100c-b2f0-4f48-a45f-9afa2b15999e")
+	)
+	(wire
+		(pts
 			(xy 22.86 118.11) (xy 40.64 118.11)
 		)
 		(stroke
@@ -5413,6 +5460,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 115.57) (xy 198.12 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5508d111-1010-4236-be0b-5bfef008129c")
+	)
+	(wire
+		(pts
 			(xy 190.5 30.48) (xy 194.31 30.48)
 		)
 		(stroke
@@ -5423,7 +5480,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 106.68) (xy 208.28 106.68)
+			(xy 205.74 106.68) (xy 207.01 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5513,7 +5570,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 106.68) (xy 190.5 106.68)
+			(xy 185.42 106.68) (xy 189.23 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5783,6 +5840,26 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 106.68) (xy 190.5 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaaebf65-2125-4203-b519-f40ad367a2b7")
+	)
+	(wire
+		(pts
+			(xy 207.01 106.68) (xy 208.28 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "abaec831-aebb-4a71-aafd-d06398e001b8")
+	)
+	(wire
+		(pts
 			(xy 200.66 88.9) (xy 201.93 88.9)
 		)
 		(stroke
@@ -5813,6 +5890,16 @@
 	)
 	(wire
 		(pts
+			(xy 207.01 115.57) (xy 198.12 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4e8e6dc-ef25-4cec-baf2-58f540ab97b3")
+	)
+	(wire
+		(pts
 			(xy 217.17 30.48) (xy 214.63 30.48)
 		)
 		(stroke
@@ -5833,7 +5920,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 114.3) (xy 198.12 116.84)
+			(xy 198.12 114.3) (xy 198.12 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7355,7 +7442,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "llt:XTAL_NX3215SA-32.768K-EXS00A-MU00003_NDK-M"
+		(property "Footprint" "llt:XTAL_ECS-.327-12.5-34B-TR"
 			(at 100.33 85.09 0)
 			(effects
 				(font
@@ -7392,7 +7479,7 @@
 				(hide yes)
 			)
 		)
-		(property "ALTIUM_VALUE" " MU00003-32.768K"
+		(property "ALTIUM_VALUE" " ECS-.327-12.5-34B-TR"
 			(at 90.17 82.55 0)
 			(effects
 				(font
@@ -7676,76 +7763,6 @@
 			(project "CMarsh_PCBSchematic"
 				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
 					(reference "#PWR024")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Regulator_Linear:AP2204R-1.8")
-		(at 198.12 106.68 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "233c4b3c-3f73-4f3f-9799-6b2f92a558d3")
-		(property "Reference" "U6"
-			(at 198.12 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "AP2204R-1.8"
-			(at 198.12 102.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 198.12 100.965 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/products_inactive_data/AP2204.pdf"
-			(at 198.12 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "150mA low dropout linear regulator, wide input voltage range, 1.8V fixed positive output, SOT-89-3 package"
-			(at 198.12 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "d7d2a01b-cd45-46d5-afb5-39a9a1d07ee0")
-		)
-		(pin "1"
-			(uuid "bcc39945-5df2-4f7c-a00a-b87b45147be6")
-		)
-		(pin "3"
-			(uuid "d1c57d12-1f46-4296-ae0b-5c8a11ce4e16")
-		)
-		(instances
-			(project ""
-				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
-					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -8245,6 +8262,77 @@
 		)
 	)
 	(symbol
+		(lib_id "Regulator_Linear:MCP1700x-180xxTT")
+		(at 198.12 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "32b9c65e-c3de-4435-afd5-786257419418")
+		(property "Reference" "U3"
+			(at 198.12 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MCP1700x-180xxTT"
+			(at 198.12 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 198.12 100.965 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
+			(at 198.12 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "250mA Low Quiscent Current LDO, 1.8V output, SOT-23"
+			(at 198.12 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "eafa5230-127a-461d-83f2-f677ef3378da")
+		)
+		(pin "2"
+			(uuid "9539f351-04e3-43b0-8b38-a2fc67843d8f")
+		)
+		(pin "1"
+			(uuid "a03e5018-f09a-4d32-a7b8-612bd0918cb3")
+		)
+		(instances
+			(project ""
+				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "NuceloG031_Project-altium-import:U_Power_1_Capacitor")
 		(at 129.54 105.41 0)
 		(unit 1)
@@ -8262,7 +8350,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "1uF"
 			(at 129.794 99.822 0)
 			(effects
 				(font
@@ -8969,7 +9057,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "1uF"
 			(at 204.216 86.868 0)
 			(effects
 				(font
@@ -9212,72 +9300,6 @@
 			(project "CMarsh_PCBSchematic"
 				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
 					(reference "#PWR018")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 91.44 21.59 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5dc45448-9db5-472a-acb0-24ce08efd5e8")
-		(property "Reference" "#FLG01"
-			(at 91.44 19.685 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 91.44 16.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 21.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 91.44 21.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 91.44 21.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "41164407-42be-4472-9b17-1a03bd7942fb")
-		)
-		(instances
-			(project "CMarsh_PCBSchematic"
-				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
-					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -10343,7 +10365,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "1uF"
 			(at 89.154 21.082 0)
 			(effects
 				(font
@@ -10693,7 +10715,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "1uF"
 			(at 54.864 21.082 0)
 			(effects
 				(font
@@ -11181,7 +11203,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "R_Potentiometer_US"
+		(property "Value" "10KOhm"
 			(at 248.92 29.2099 0)
 			(effects
 				(font
@@ -11236,6 +11258,225 @@
 		)
 	)
 	(symbol
+		(lib_id "NuceloG031_Project-altium-import:U_Power_1_Capacitor")
+		(at 186.69 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c3b8c754-bf1d-483a-a78e-22f48c29fa11")
+		(property "Reference" "C8"
+			(at 191.516 111.506 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "1uF"
+			(at 186.944 106.172 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 186.69 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 186.69 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor, MLCC, 1uF, 6V3, X5R, 10%, 0402, T=0,5mm"
+			(at 186.69 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "REVISION" ""
+			(at 183.642 112.014 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "INTERNAL_PART_NUMBER" "MCD-00095"
+			(at 183.642 109.474 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1uF"
+			(at 191.516 114.046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "STATUS" "Released"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER_PART_NUMBER" "GRM155R61E105KA12"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "MURATA"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "C0402"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "COMPONENTLINK1DESCRIPTION" "Datasheet"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PROVIDED_BY" "SUBCO"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PART_TYPE" "Capacitor"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "COMPONENTLINK1URL" "http://tunmcdsvn.tun.st.com/Component_Datasheet_Library/Trunk/Capacitors/Murata_Capacitor_GR_series"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTERNATE_MANUFACTURER_PART_NUMBER" "GRM155R60J105KE19"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTERNATE_MANUFACTURER" "MURATA"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ECCN_US" "EAR99"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ECCN_EU" "NEC"
+			(at 183.642 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "61c179d6-b3e4-48ae-8e60-6ce57cc4a451")
+		)
+		(pin "2"
+			(uuid "73028964-7868-4a43-b964-680d65b91f8f")
+		)
+		(instances
+			(project "CMarsh_PCBSchematic"
+				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "NuceloG031_Project-altium-import:U_STM32G0_microcontroller_1_Capacitor")
 		(at 85.09 92.71 0)
 		(unit 1)
@@ -11253,7 +11494,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "12pF"
 			(at 85.344 87.122 0)
 			(effects
 				(font
@@ -11716,7 +11957,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "100nF"
 			(at 139.954 99.822 0)
 			(effects
 				(font
@@ -11918,6 +12159,225 @@
 		)
 	)
 	(symbol
+		(lib_id "NuceloG031_Project-altium-import:U_Power_1_Capacitor")
+		(at 204.47 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cf2b95a5-e41f-4cf2-b98e-b75349e82735")
+		(property "Reference" "C12"
+			(at 209.296 111.506 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "1uF"
+			(at 204.724 106.172 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 204.47 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor, MLCC, 1uF, 6V3, X5R, 10%, 0402, T=0,5mm"
+			(at 204.47 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "REVISION" ""
+			(at 201.422 112.014 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "INTERNAL_PART_NUMBER" "MCD-00095"
+			(at 201.422 109.474 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTIUM_VALUE" "1uF"
+			(at 209.296 114.046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "STATUS" "Released"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER_PART_NUMBER" "GRM155R61E105KA12"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "MANUFACTURER" "MURATA"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PACKAGE" "C0402"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "COMPONENTLINK1DESCRIPTION" "Datasheet"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PROVIDED_BY" "SUBCO"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "PART_TYPE" "Capacitor"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "COMPONENTLINK1URL" "http://tunmcdsvn.tun.st.com/Component_Datasheet_Library/Trunk/Capacitors/Murata_Capacitor_GR_series"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTERNATE_MANUFACTURER_PART_NUMBER" "GRM155R60J105KE19"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ALTERNATE_MANUFACTURER" "MURATA"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ECCN_US" "EAR99"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "ECCN_EU" "NEC"
+			(at 201.422 106.934 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e4661749-8b3d-4711-9564-006afec86060")
+		)
+		(pin "2"
+			(uuid "f5d0a4e8-6b8d-463c-8dbc-2a9efe150fba")
+		)
+		(instances
+			(project "CMarsh_PCBSchematic"
+				(path "/f5796e04-73f1-40ef-9123-813a68ea61c2"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 246.38 44.45 270)
 		(unit 1)
@@ -12071,7 +12531,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "100nF"
 			(at 86.614 115.062 0)
 			(effects
 				(font
@@ -12814,7 +13274,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "100nF"
 			(at 268.986 142.748 0)
 			(effects
 				(font
@@ -13146,7 +13606,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "Capacitor"
+		(property "Value" "12pF"
 			(at 110.744 87.122 0)
 			(effects
 				(font

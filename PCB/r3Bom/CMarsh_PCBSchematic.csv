@@ -1,0 +1,20 @@
+Comment,Designator,Footprint
+Battery,BT1,Battery:BatteryHolder_TruPower_BH-331P_3xAA
+12pF,"C1,C2",Capacitor_SMD:C_0603_1608Metric
+100nF,"C3,C9,C11",Capacitor_SMD:C_0603_1608Metric
+1uF,"C4,C5,C7,C8,C10,C12",Capacitor_SMD:C_0603_1608Metric
+STPS1L40M,D1,llt:SMA_STM-M
+Conn_ST_STDC14,J1,Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD
+PS1240P02BT,LS2,Buzzer_Beeper:Buzzer_TDK_PS1240P02BT_D12.2mm_H6.5mm
+2N7002,Q1,Package_TO_SOT_SMD:SOT-23
+2.2KOhm,"R1,R2,R3,R7,R8",Resistor_SMD:R_0603_1608Metric
+100Ohm,R4,Resistor_SMD:R_0603_1608Metric
+10KOhm,"R5,R6",Resistor_SMD:R_0603_1608Metric
+10KOhm,RV2,Potentiometer_SMD:Potentiometer_ACP_CA6-VSMD_Vertical
+SW_Push,"SW2,SW3",Button_Switch_SMD:SW_Push_1TS009xxxx-xxxx-xxxx_6x6x5mm
+STM32G031K8Tx,U1,Package_QFP:LQFP-32_7x7mm_P0.8mm
+TCS34303,U2,llt:TCS34303
+MCP1700x-180xxTT,U3,Package_TO_SOT_SMD:SOT-23
+SN74LVC2G07DCKR,U4,DCK6
+NCV8114ASN120T1G,U5,MasterLocal:SOT-23-5
+ ECS-.327-12.5-34B-TR,Xe1,llt:XTAL_ECS-.327-12.5-34B-TR
