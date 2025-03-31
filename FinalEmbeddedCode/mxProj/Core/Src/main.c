@@ -44,6 +44,8 @@ ADC_HandleTypeDef hadc1;
 
 I2C_HandleTypeDef hi2c1;
 
+TIM_HandleTypeDef htim17;
+
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
@@ -53,6 +55,7 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_ADC1_Init(void);
 static void MX_I2C1_Init(void);
+static void MX_TIM17_Init(void);
 /* USER CODE BEGIN PFP */
 int helpr (unsigned char TargetRegister, unsigned char * TargetValue);
 int helpw (unsigned char TargetRegister, unsigned char TargetValue);
@@ -60,7 +63,21 @@ int helpw (unsigned char TargetRegister, unsigned char TargetValue);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-volatile uint8_t read;
+volatile uint8_t readl;
+volatile uint8_t readh;
+volatile uint16_t i;
+volatile uint16_t threshold = 200;
+struct xyz
+{
+	uint16_t x;
+	uint16_t y;
+	uint16_t z;
+	uint16_t pitch;
+};
+struct xyz stored[32];
+struct xyz temp;
+volatile uint32_t diff;
+volatile uint16_t pitch;
 /* USER CODE END 0 */
 
 /**
@@ -94,24 +111,64 @@ int main(void)
   MX_GPIO_Init();
   MX_ADC1_Init();
   MX_I2C1_Init();
+  MX_TIM17_Init();
   /* USER CODE BEGIN 2 */
   helpw(0x8D, 0b10000000);
   helpw(0x9F, 0b00010100);
   helpw(0xAB, 0b00001100);
   helpw(0x80, 0b00000011);
   helpw(0x90, 0b00000010);
+  HAL_ADCEx_Calibration_Start(&hadc1);
+  HAL_TIM_PWM_Start(&htim17, TIM_CHANNEL_1);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  HAL_ADC_Start(&hadc1);
+	  HAL_ADC_PollForConversion(&hadc1, 10);
+	  pitch = HAL_ADC_GetValue(&hadc1);
+	  temp.x=0;
+	  temp.y=0;
+	  temp.z=0;
+	  temp.pitch = pitch;
+	  readl=0;
+	  readh=0;
+	  helpr(0x94, &readl);
+	  helpr(0x95, &readh);
+	  temp.z = (readh<<8)+readl;
+	  readl=0;
+	  readh=0;
+	  helpr(0x96, &readl);
+	  helpr(0x97, &readh);
+	  temp.y = (readh<<8)+readl;
+	  readl=0;
+	  readh=0;
+	  helpr(0x9A, &readl);
+	  helpr(0x9B, &readh);
+	  temp.x = (readh<<8)+readl;
+	  if(HAL_GPIO_ReadPin(GPIOA, 4)==GPIO_PIN_SET){
+	  		stored[i++]=temp;
+	  		if(i==32)i=0;
+	  	}
+	  	for(int ii=0; ii<i; i++)
+	  	{
+	  		if(stored[ii].x)
+	  		{
+	  			diff =0;
+	  			diff+=(stored[ii].x>temp.x)?(stored[ii].x-temp.x):(temp.x-stored[ii].x);
+	  			diff+=(stored[ii].y>temp.y)?(stored[ii].y-temp.y):(temp.y-stored[ii].y);
+	  			diff+=(stored[ii].z>temp.z)?(stored[ii].z-temp.z):(temp.z-stored[ii].z);
+	  			if(diff<threshold)
+	  			{
+	  				pitch = stored[ii].pitch;
+	  			}
+	  		}
+	  	}
+	  	TIM17->CCR1 = pitch;
     /* USER CODE END WHILE */
-	helpr(0x96, &read);
-	if(read!=0)
-	{
-		helpr(0x96, &read);
-	}
+
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
@@ -209,7 +266,7 @@ static void MX_ADC1_Init(void)
 
   /** Configure Regular Channel
   */
-  sConfig.Channel = ADC_CHANNEL_7;
+  sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
@@ -271,6 +328,69 @@ static void MX_I2C1_Init(void)
 }
 
 /**
+  * @brief TIM17 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM17_Init(void)
+{
+
+  /* USER CODE BEGIN TIM17_Init 0 */
+
+  /* USER CODE END TIM17_Init 0 */
+
+  TIM_OC_InitTypeDef sConfigOC = {0};
+  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
+
+  /* USER CODE BEGIN TIM17_Init 1 */
+
+  /* USER CODE END TIM17_Init 1 */
+  htim17.Instance = TIM17;
+  htim17.Init.Prescaler = 0;
+  htim17.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim17.Init.Period = 65535;
+  htim17.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim17.Init.RepetitionCounter = 0;
+  htim17.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim17) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_Init(&htim17) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
+  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
+  if (HAL_TIM_PWM_ConfigChannel(&htim17, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
+  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
+  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
+  sBreakDeadTimeConfig.DeadTime = 0;
+  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
+  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
+  sBreakDeadTimeConfig.BreakFilter = 0;
+  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
+  if (HAL_TIMEx_ConfigBreakDeadTime(&htim17, &sBreakDeadTimeConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM17_Init 2 */
+
+  /* USER CODE END TIM17_Init 2 */
+  HAL_TIM_MspPostInit(&htim17);
+
+}
+
+/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -285,8 +405,8 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
-  /*Configure GPIO pins : PA1 PA4 */
-  GPIO_InitStruct.Pin = GPIO_PIN_1|GPIO_PIN_4;
+  /*Configure GPIO pin : PA4 */
+  GPIO_InitStruct.Pin = GPIO_PIN_4;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);

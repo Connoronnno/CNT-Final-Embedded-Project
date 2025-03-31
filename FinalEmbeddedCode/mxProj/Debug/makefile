@@ -60,8 +60,8 @@ all: main-build
 main-build: mxProj.elf secondary-outputs
 
 # Tool invocations
-mxProj.elf mxProj.map: $(OBJS) $(USER_OBJS) C:\Users\cmarsh7\Documents\GitHub\cmpe2750-hardware-1242-a01-Connoronnno\FinalEmbeddedCode\mxProj\STM32G031K8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "mxProj.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m0plus -T"C:\Users\cmarsh7\Documents\GitHub\cmpe2750-hardware-1242-a01-Connoronnno\FinalEmbeddedCode\mxProj\STM32G031K8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mxProj.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+mxProj.elf mxProj.map: $(OBJS) $(USER_OBJS) C:\Users\Connor\Documents\GitHub\cmpe2750-hardware-1242-a01-Connoronnno\FinalEmbeddedCode\mxProj\STM32G031K8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "mxProj.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m0plus -T"C:\Users\Connor\Documents\GitHub\cmpe2750-hardware-1242-a01-Connoronnno\FinalEmbeddedCode\mxProj\STM32G031K8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mxProj.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
