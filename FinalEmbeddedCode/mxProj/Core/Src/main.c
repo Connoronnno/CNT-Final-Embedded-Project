@@ -13,6 +13,11 @@
   * in the root directory of this software component.
   * If no LICENSE file comes with this software, it is provided AS-IS.
   *
+  * Written by Connor Marsh
+  * 04/22/2025
+  *
+  * I2C helper functions loosely based on Simon's baremetal Accelerometer demo library
+  * https://github.com/Computer-Engineering-NAIT/STM32/blob/main/lib/ADXL343.c
   ******************************************************************************
   */
 /* USER CODE END Header */
@@ -63,19 +68,42 @@ int helpw (unsigned char TargetRegister, unsigned char TargetValue);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+//global vars
+
+//lower register read
 volatile uint8_t readl;
+
+//higher register read
 volatile uint8_t readh;
+
+//number of colors in stored
 volatile uint16_t i;
-volatile uint16_t threshold = 200;
+
+//tolerance for comparing color values
+volatile uint16_t threshold = 20;
+
+//struct correlating xyz color values to tones
 struct xyz
 {
+	//color
 	uint16_t x;
 	uint16_t y;
 	uint16_t z;
+
+	//tone
 	uint16_t pitch;
 };
+
+//flag for if values are too close to add to the array
+volatile uint8_t tooClose;
+
+//color-tone pair array
 struct xyz stored[32];
+
+//temporary color-tone pair to compare
 struct xyz temp;
+
+//
 volatile uint32_t diff;
 volatile uint16_t pitch;
 /* USER CODE END 0 */
@@ -113,11 +141,15 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM17_Init();
   /* USER CODE BEGIN 2 */
+
+  //initialization code for the tcs34303 sensor
   helpw(0x8D, 0b10000000);
   helpw(0x9F, 0b00010100);
   helpw(0xAB, 0b00001100);
   helpw(0x80, 0b00000011);
   helpw(0x90, 0b00000010);
+
+  //init peripherals
   HAL_ADCEx_Calibration_Start(&hadc1);
   HAL_TIM_PWM_Start(&htim17, TIM_CHANNEL_1);
   /* USER CODE END 2 */
@@ -126,13 +158,20 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  //read pitch from adc
 	  HAL_ADC_Start(&hadc1);
 	  HAL_ADC_PollForConversion(&hadc1, 10);
 	  pitch = HAL_ADC_GetValue(&hadc1);
+
+	  //reset temporary xyz value
 	  temp.x=0;
 	  temp.y=0;
 	  temp.z=0;
+
+	  //set xyz value pitch
 	  temp.pitch = pitch;
+
+	  //read temporary color value from sensor
 	  readl=0;
 	  readh=0;
 	  helpr(0x94, &readl);
@@ -148,25 +187,61 @@ int main(void)
 	  helpr(0x9A, &readl);
 	  helpr(0x9B, &readh);
 	  temp.x = (readh<<8)+readl;
-	  if(HAL_GPIO_ReadPin(GPIOA, 4)==GPIO_PIN_SET){
+
+	  //if add tone-color pair button pressed
+	  if(HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_4)==GPIO_PIN_SET){
+
+		  //reset tooClose flag
+		  tooClose=0;
+		  for(int ii=0; ii<i; ii++)
+	  	{
+			//if xyz value at index isn't all zeroes
+	  		if(stored[ii].x||stored[ii].y||stored[ii].z)
+	  		{
+	  			//find total difference of temp from stored value at index
+	  			diff =0;
+	  			diff+=(stored[ii].x>temp.x)?(stored[ii].x-temp.x):(temp.x-stored[ii].x);
+	  			diff+=(stored[ii].y>temp.y)?(stored[ii].y-temp.y):(temp.y-stored[ii].y);
+	  			diff+=(stored[ii].z>temp.z)?(stored[ii].z-temp.z):(temp.z-stored[ii].z);
+
+	  			//if too close
+	  			if(diff<threshold)
+	  			{
+	  				tooClose=1;
+	  				break;
+	  			}
+	  		}
+	  	}
+		  //if not too similar to other tones, add to stored values
+		  if(!tooClose){
 	  		stored[i++]=temp;
 	  		if(i==32)i=0;
 	  	}
-	  	for(int ii=0; ii<i; i++)
+	  }
+	  //check for similar color values
+	  	for(int ii=0; ii<i; ii++)
 	  	{
-	  		if(stored[ii].x)
+
+	  		//same code as before except we want the values to be close to each other
+	  		if(stored[ii].x||stored[ii].y||stored[ii].z)
 	  		{
 	  			diff =0;
 	  			diff+=(stored[ii].x>temp.x)?(stored[ii].x-temp.x):(temp.x-stored[ii].x);
 	  			diff+=(stored[ii].y>temp.y)?(stored[ii].y-temp.y):(temp.y-stored[ii].y);
 	  			diff+=(stored[ii].z>temp.z)?(stored[ii].z-temp.z):(temp.z-stored[ii].z);
+
+	  			//if similar colors, replay the pitch
 	  			if(diff<threshold)
 	  			{
 	  				pitch = stored[ii].pitch;
 	  			}
 	  		}
 	  	}
-	  	TIM17->CCR1 = pitch;
+
+	  	//set the pitch to either the replayed pitch or the pitch defined by the adc
+	  	//from what I can tell CCR1 at half ARR means half duty cycle
+	  	TIM17->ARR=2534+(pitch*15);
+	  	TIM17->CCR1 = (TIM17->ARR)/2;
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
